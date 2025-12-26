@@ -8,9 +8,7 @@ This script fetches tag data directly from the AEM API and generates a structure
 **Output:** A CSV file with the following columns:
 
 - **Title**: The display name of the tag
-- **Tag**: The tag identifier/name
-- **TagID**: The full tag ID path
-- **Count**: Number of times the tag is used
+- **Tag Name**: The tag identifier/name
 
 ## Prerequisites
 
@@ -76,28 +74,28 @@ This installs the required `dotenv` package for managing environment variables.
 
 ### Step 3: Change the output file name
 
-1. Go to generate_tag_report.js
-2. To specify a custom filename, modify the string in the second last line
+1. Open `main.js` in your text editor
+2. To specify a custom filename, modify the `filename` variable:
 
 ```js
-const filename = "default_tag_report";
+const filename = "lsa_academic_tag_report_2.csv";
 ```
 
-3. change the string to desired file name
+3. Change the string to your desired file name
 
 ### Step 4: Run the Script
 
 Execute the script with:
 
 ```bash
-node tag_export.js
+node main.js
 ```
 
 You should see output like:
 
 ```
 Fetching tags from API...
-✓ Exported 47 tags to english_tags_report.csv
+✓ Exported 47 tags to lsa_academic_tag_report_2.csv
 ```
 
 The CSV file will be created in the same folder as the script.
@@ -185,7 +183,7 @@ Converts the API response to JavaScript objects
 
 ```javascript
 tags.forEach((tag) => {
-  csvRows.push(`"${tag.title}","${tag.name}","${tag.tagID}",${tag.count}`);
+  csvRows.push(`"${tag.title}","${tag.name}"`);
 });
 ```
 
@@ -249,14 +247,15 @@ Writes all CSV rows to a file
 ## File Structure
 
 ```
-aem-tags-export/
-├── .env                    # Your credentials (DO NOT COMMIT)
-├── .gitignore              # Excludes .env from Git
-├── generate_tag_report.js  # Main script
-├── package.json            # Node.js dependencies
-├── package-lock.json       # Locked dependency versions
-├── README.md               # This file
-└── english_tags_report.csv # Generated output (created after running)
+get-lsa-tags/
+├── .env                       # Your credentials (DO NOT COMMIT)
+├── .gitignore                 # Excludes .env from Git
+├── main.js                    # Entry point - run this file
+├── generate_tag_report.js     # Core exportTags function
+├── package.json               # Node.js dependencies
+├── package-lock.json          # Locked dependency versions
+├── README.md                  # This file
+└── lsa_academic_tag_report_2.csv # Generated output (created after running)
 ```
 
 ## Support

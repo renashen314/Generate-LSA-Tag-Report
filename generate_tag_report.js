@@ -8,8 +8,9 @@ async function exportTags(filename = "english_tag_report.csv") {
 
     console.log("Fetching tags from API...");
 
-    //Alternatively, replace the follow fetch config and paste the content from Copy as fetch(Node.js) directly
-    //const response = await (PASTE HERE)
+    // Alternatively, replace the follow fetch config and paste the content from Copy as fetch(Node.js) directly
+    // Manually edit pagination query param to get all results
+    // const response = await *paste here*;
 
     const response = await fetch(API_URL, {
       headers: {
@@ -28,10 +29,10 @@ async function exportTags(filename = "english_tag_report.csv") {
     const data = await response.json();
     const tags = data.tags || [];
     // Convert to CSV
-    const csvRows = ["Title,Tag,TagID,Count"];
+    const csvRows = ["Title,Tag Name"];
 
     tags.forEach((tag) => {
-      csvRows.push(`"${tag.title}","${tag.name}","${tag.tagID}",${tag.count}`);
+      csvRows.push(`"${tag.title}","${tag.name}"`);
     });
 
     fs.writeFileSync(filename, csvRows.join("\n"));
@@ -41,6 +42,4 @@ async function exportTags(filename = "english_tag_report.csv") {
   }
 }
 
-//Enter your filename here
-const filename = "default_tag_report";
-exportTags(filename);
+module.exports = { exportTags };
